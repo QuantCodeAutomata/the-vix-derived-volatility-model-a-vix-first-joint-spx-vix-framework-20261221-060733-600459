@@ -15,7 +15,7 @@ def _bernoulli(x: np.ndarray) -> np.ndarray:
     x = np.asarray(x, float)
     out = np.ones_like(x)
     nz = np.abs(x) > 1e-8
-    out[nz] = x[nz] / np.expm1(x[nz])
+    out[nz] = x[nz] / np.expm1(np.minimum(x[nz], 700.0))  # B(x) underflows to 0 beyond x = 700
     return out
 
 
