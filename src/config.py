@@ -36,3 +36,39 @@ EXP2_X_MAX = 1.5  # upper end of the VIX grid for the backward PDE; not specifie
 EXP2_N_X = 4000  # number of space grid points of the backward PDE; not specified in the paper
 EXP2_N_T = 400  # number of implicit-Euler steps on [T_F, T_F + Theta]; not specified in the paper
 EXP2_POLY_DEGREE = 2  # degree m of the coupling polynomial; Section 2.8 (a0, a1, a2)
+
+# ---------------------------------------------------------------- SBS-VIX market experiments (Sections 3, 4, Appendices A, D)
+MARKET_DAY_APRIL = "2026-04-27"  # snapshot date of the main market experiment (4:30 PM ET); Section 4.1
+MARKET_DAY_STRESS = "2026-11-20"  # snapshot date of the stress experiment; Appendix D
+VIX_EXPIRIES_APRIL = ("2026-05-19", "2026-06-17", "2026-07-22", "2026-08-19", "2026-09-16", "2026-10-21")  # Table 3
+VIX_EXPIRIES_STRESS = ("2026-12-16", "2027-01-20", "2027-02-17", "2027-03-17", "2027-04-21", "2027-05-18")  # Appendix D
+SPX_EXPIRIES_APRIL = ("2026-05-15", "2026-06-18", "2026-07-17", "2026-08-21", "2026-09-18", "2026-10-16")  # Table 3
+SPX_EXPIRIES_STRESS = ("2026-11-27", "2026-12-04", "2026-12-11", "2026-12-18", "2027-01-15", "2027-02-19",
+                       "2027-03-19", "2027-04-16", "2027-05-21")  # Appendix D (three weeklies + monthlies; last one unused)
+SPOT_VIX_APRIL = 18.02  # spot VIX on 2026-04-27; Section 4.1 / Table 3
+SPOT_VIX_STRESS = 35.89  # spot VIX on 2026-11-20; Appendix D
+K_MEAN_REVERSION = 16.0  # mean-reversion speed k; Section 4.2
+L_LOWER_BOUND_APRIL = 13.0  # lower bound L selected on 2026-04-27; Section 4.2
+L_LOWER_BOUND_STRESS = 11.0  # lower bound L selected on 2026-11-20; Appendix D
+L_GRID_APRIL = (10.0, 11.0, 12.0, 13.0, 14.0)  # candidate lower bounds; Table 4
+L_GRID_STRESS = (6.0, 8.0, 10.0, 11.0, 12.0, 13.0, 14.0)  # candidate lower bounds; Table D.8
+K_GRID_STRESS = (8.0, 12.0, 16.0, 18.0, 20.0, 24.0)  # candidate mean-reversion speeds; Appendix D
+RHO_CALIBRATED = -0.95  # SPX-VIX correlation calibrated to the SPX skew; Section 4.3
+MAX_VIX_STRIKE = 60.0  # VIX quotes with strikes up to this value enter the eta calibration; Section 4.2
+CALIB_MID_WEIGHT = 0.1  # weight of the squared distance to the mid IV relative to the bid-ask distance; "small", not specified in the paper
+T_F_DAYS = 150  # T_F in calendar days from t0 (T_F = 150/365); Section 4.3
+STEPS_PER_DAY_COUPLING = 4  # time grid of the coupling-function recursion (3.6); Table 6
+ODE_RTOL = 1e-10  # Runge-Kutta tolerance of the moment ODEs (3.4); Table 6
+ODE_ATOL = 1e-10  # Runge-Kutta absolute tolerance of the moment ODEs (3.4); Table 6
+FP_CALIB_N_GRID = 1300  # grid points of the calibration forward Kolmogorov solver; Section 4.2
+FP_CALIB_Z_MIN = -6.907755278982137  # log(1e-3), lower end of the log(X-L) grid for calibration; Section 4.2
+FP_CALIB_Z_MAX = 8.517193191416238  # log(5000), upper end of the log(X-L) grid for calibration; Section 4.2
+FP_CALIB_STEPS_PER_DAY = 4  # implicit Euler steps of 6 hours; Section 4.2
+FP_CONS_N_GRID = 2000  # grid points of the consistency-analysis solver; Table 6
+FP_CONS_Z_MIN = -6.907755278982137  # log(1e-3); Table 6
+FP_CONS_Z_MAX = 13.815510557964274  # log(1e6); Table 6
+FP_CONS_STEPS_PER_DAY = 8  # implicit Euler steps of 3 hours; Table 6
+MC_N_PATHS_PAPER = 200_000  # Monte-Carlo paths of the joint SPX-VIX simulation; Table 6
+MC_N_PATHS_RUN = 200_000  # executed Monte-Carlo paths
+MC_STEPS_PER_DAY = 8  # Monte-Carlo steps per day; Table 6
+N_CONSISTENCY_LEVELS = 66  # VIX levels x_b of Procedure 1; Section 4.3
