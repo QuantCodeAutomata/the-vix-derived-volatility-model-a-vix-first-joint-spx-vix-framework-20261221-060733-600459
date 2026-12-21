@@ -55,7 +55,8 @@ L_GRID_STRESS = (6.0, 8.0, 10.0, 11.0, 12.0, 13.0, 14.0)  # candidate lower boun
 K_GRID_STRESS = (8.0, 12.0, 16.0, 18.0, 20.0, 24.0)  # candidate mean-reversion speeds; Appendix D
 RHO_CALIBRATED = -0.95  # SPX-VIX correlation calibrated to the SPX skew; Section 4.3
 MAX_VIX_STRIKE = 60.0  # VIX quotes with strikes up to this value enter the eta calibration; Section 4.2
-CALIB_MID_WEIGHT = 0.1  # weight of the squared distance to the mid IV relative to the bid-ask distance; "small", not specified in the paper
+CALIB_MID_WEIGHT = 0.3  # weight of the squared distance to the mid IV relative to the bid-ask distance; "small" in Section 4.2, value not specified in the paper (see the sensitivity table of exp_4)
+CALIB_MID_WEIGHT_SENSITIVITY = (0.0, 0.1, 1.0, 3.0)  # alternative mid weights of the exp_4 sensitivity table; not specified in the paper
 T_F_DAYS = 150  # T_F in calendar days from t0 (T_F = 150/365); Section 4.3
 STEPS_PER_DAY_COUPLING = 4  # time grid of the coupling-function recursion (3.6); Table 6
 ODE_RTOL = 1e-10  # Runge-Kutta tolerance of the moment ODEs (3.4); Table 6
@@ -72,3 +73,11 @@ MC_N_PATHS_PAPER = 200_000  # Monte-Carlo paths of the joint SPX-VIX simulation;
 MC_N_PATHS_RUN = 200_000  # executed Monte-Carlo paths
 MC_STEPS_PER_DAY = 8  # Monte-Carlo steps per day; Table 6
 N_CONSISTENCY_LEVELS = 66  # VIX levels x_b of Procedure 1; Section 4.3
+
+# ---------------------------------------------------------------- exp_4 / exp_7: calibration outputs compared with the paper
+PAPER_THETA_APRIL = (21.30, 21.51, 22.18, 22.30, 22.72, 23.12)  # calibrated theta_1..theta_6, Section 4.2
+PAPER_ETA_APRIL = (4.62, 5.05, 5.50, 5.78, 6.05, 6.11)  # calibrated eta_1..eta_6, Section 4.2
+PAPER_L_SHARES_APRIL = (0.58, 0.73, 0.80, 0.84, 0.70)  # share of quotes within bid-ask for L = 10..14, Table 4
+PAPER_SHARE_APRIL = 0.84  # overall share of quotes within bid-ask at L = 13, Section 4.2
+PAPER_PER_EXPIRY_SHARE_RANGE_APRIL = (0.62, 0.97)  # per-expiry share range, Section 4.2
+FUTURES_TOLERANCE = 0.03  # maximal futures reproduction error in VIX points, Section 4.2

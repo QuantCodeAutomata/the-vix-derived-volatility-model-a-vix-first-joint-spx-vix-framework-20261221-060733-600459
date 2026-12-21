@@ -1,0 +1,25 @@
+{
+  "k": 16.0,
+  "L_used": 13.0,
+  "L_best_in_grid": 13.0,
+  "mid_weight": 0.3,
+  "total_quotes": 214,
+  "share_within_bid_ask": 0.7897196261682243,
+  "paper_share_within_bid_ask": 0.84,
+  "per_expiry_share_min": 0.675,
+  "per_expiry_share_max": 0.9047619047619048,
+  "max_abs_futures_error": 0.019351574455896525,
+  "futures_tolerance": 0.03,
+  "sqrt_2k": 5.656854249492381,
+  "eta_above_sqrt_2k": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "max_abs_theta_diff_vs_paper": 0.18384936349924885,
+  "max_abs_eta_diff_vs_paper": 0.43374290397580584,
+  "runtime_seconds": 63.58088755607605
+}
