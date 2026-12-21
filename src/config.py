@@ -83,3 +83,30 @@ PAPER_L_SHARES_APRIL = (0.58, 0.73, 0.80, 0.84, 0.70)  # share of quotes within 
 PAPER_SHARE_APRIL = 0.84  # overall share of quotes within bid-ask at L = 13, Section 4.2
 PAPER_PER_EXPIRY_SHARE_RANGE_APRIL = (0.62, 0.97)  # per-expiry share range, Section 4.2
 FUTURES_TOLERANCE = 0.03  # maximal futures reproduction error in VIX points, Section 4.2
+
+# ---------------------------------------------------------------- exp_3: parameter study (Section 3.2)
+EXP3_K_GRID = (1.0, 3.0, 5.0, 8.0, 12.0, 16.0, 24.0)  # mean-reversion speeds of the study; Section 3.2
+EXP3_RHO_GRID = (-1.0, -0.8, -0.6, -0.4, -0.2, 0.0)  # correlations of the rho panel (k = 16); Section 3.2
+EXP3_RHO_FOR_K = -0.95  # correlation of the k panel; Section 3.2
+EXP3_SPX_DAYS = 153  # SPX maturity T ~ 0.42 in calendar days (0.42 * 365); Section 3.2
+EXP3_SPX_MONEYNESS = (0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4)  # strikes relative to the forward; Section 3.2 (grid not specified)
+EXP3_N_PLOT_PATHS = 3  # number of VIX paths drawn in the path figure; not specified in the paper
+
+# ---------------------------------------------------------------- exp_6: LV-VIX (Section 3.3, Appendix A.2)
+LV_RATE = 0.0  # discount rate r in (3.8)/(3.9); zero rates as in the other experiments (not stated for April 2026)
+LV_MAX_STRIKE = 100.0  # quotes with strikes up to this value enter the interpolation-function fit; Appendix A.2
+LV_MIN_TIME_VALUE = 0.01  # minimal time value (VIX points) of a quote used in the fit; Appendix A.2
+LV_K_MAX = 150.0  # upper end of the equally spaced strike grid K_1 < ... < K_L; not specified in the paper
+LV_N_STRIKES = 601  # number of strike-grid points L; not specified in the paper
+LV_N_SUBSTEPS = 8  # intermediate maturities per expiry interval for dC/dT in (3.8); not specified in the paper
+LV_SMOOTHING = 0.5  # smoothing factor of the bivariate spline of sigma_LV between expiries; not specified in the paper
+LV_SIGMA_MAX = 6.0  # cap on sigma_LV (lognormal units) to keep the Dupire ratio finite; not specified in the paper
+LV_SIGMA_MIN = 0.05  # floor on sigma_LV; not specified in the paper
+LV_PROJ_X_LO = 10.0  # lower end of the VIX range of the weighted L2 projection (2.19); not specified in the paper
+LV_PROJ_X_HI = 60.0  # upper end of the VIX range of the weighted L2 projection (2.19); not specified in the paper
+LV_PDE_X_MIN = 1.0  # lower end of the geometric VIX grid of the Feynman-Kac PDEs; not specified in the paper
+LV_PDE_X_MAX = 1.0e5  # upper end of the geometric VIX grid of the Feynman-Kac PDEs (heavy right tail); not specified in the paper
+LV_PDE_N_X = 1500  # VIX grid points of the Feynman-Kac PDEs; not specified in the paper
+LV_PDE_STEPS_PER_DAY = 2  # Crank-Nicolson steps per day of the Feynman-Kac PDEs; not specified in the paper
+LV_MC_N_PATHS = 200_000  # paths of the VIX repricing check; not specified in the paper
+LV_MC_STEPS_PER_DAY = 4  # time steps per day of the VIX repricing check; not specified in the paper
