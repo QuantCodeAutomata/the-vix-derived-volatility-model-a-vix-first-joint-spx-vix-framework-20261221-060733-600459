@@ -1,9 +1,8 @@
 """Market-data access for the SPX/VIX option experiments (paper Section 4.1).
 
 Option contracts and end-of-day bid/ask quotes come from the Massive REST API
-(https://api.massive.com, Bearer authentication with MASSIVE_API_KEY). Spot levels of the
-VIX and SPX indices come from Yahoo Finance, because the Massive plan used here has no
-entitlement for index bars. Downloads are cached outside the repository.
+(https://api.massive.com, Bearer authentication with MASSIVE_API_KEY). Downloads are cached
+outside the repository.
 
 The QuantX Dataloader (https://quantx-api.limex.pro/apis/dataloader) serves OHLCV bars only;
 the experiments need option quotes, so it is not called here.
@@ -127,17 +126,3 @@ def load_option_chain(root: str, expiry: str, day: str, use_cache: bool = True) 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     chain.to_csv(path, index=False)
     return chain
-
-
-def load_index_close(symbol: str, day: str) -> float:
-    """Official close of a Yahoo Finance index symbol ('^VIX', '^GSPC') on ``day``."""
-    import yfinance as yf  # imported here: only needed when spot levels are requested
-
-    end = (date.fromisoformat(day) + pd.Timedelta(days=3)).isoformat()
-    bars = yf.download(symbol, start=day, end=end, progress=False, auto_adjust=False)
-    if bars.empty:
-        raise MarketDataError(f"no Yahoo Finance bars for {symbol} on {day}")
-    close = bars["Close"].squeeze()
-    if pd.Timestamp(day) not in close.index:
-        raise MarketDataError(f"{symbol} has no bar on {day}")
-    return float(close.loc[pd.Timestamp(day)])
