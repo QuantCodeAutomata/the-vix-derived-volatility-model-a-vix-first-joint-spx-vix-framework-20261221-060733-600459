@@ -10,6 +10,7 @@ the experiments need option quotes, so it is not called here.
 """
 
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time as dtime
@@ -25,6 +26,8 @@ CACHE_DIR = Path(os.environ.get("VDV_CACHE_DIR", "/tmp/vdv_cache"))  # outside t
 SNAPSHOT_TIME_ET = dtime(16, 30)  # end-of-day snapshot 4:30 PM ET; paper Section 4.1
 MAX_PARALLEL = 4  # concurrent quote requests
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+
+OPTION_ROOT = re.compile(r"([A-Z]+)\d{6}[CP]")  # option root (e.g. SPX, SPXW, VIX, VIXW) of an OCC-style ticker
 
 
 class MarketDataError(RuntimeError):
@@ -96,7 +99,7 @@ def load_option_chain(root: str, expiry: str, day: str, use_cache: bool = True) 
         expiry: expiration date YYYY-MM-DD.
         day: snapshot date YYYY-MM-DD.
     Returns:
-        DataFrame with columns strike, type ('C'/'P'), bid, ask, quote_time (UTC); contracts
+        DataFrame with columns series (option root), strike, type ('C'/'P'), bid, ask, quote_time (UTC); contracts
         without any quote before the snapshot are dropped.
     """
     path = CACHE_DIR / f"{root}_{expiry}_{day}.csv"
@@ -113,7 +116,7 @@ def load_option_chain(root: str, expiry: str, day: str, use_cache: bool = True) 
         if quote is None:
             return None
         bid, ask, ts = quote
-        return {"strike": row.strike_price, "type": row.contract_type[0].upper(), "bid": bid, "ask": ask,
+        return {"series": OPTION_ROOT.match(row.ticker.split(":")[1]).group(1), "strike": row.strike_price, "type": row.contract_type[0].upper(), "bid": bid, "ask": ask,
                 "quote_time": pd.Timestamp(ts, unit="ns", tz="UTC")}
 
     with ThreadPoolExecutor(MAX_PARALLEL) as pool:
