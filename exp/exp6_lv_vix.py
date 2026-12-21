@@ -78,7 +78,7 @@ def main() -> None:
     # Positivity and conditional consistency (Procedure 1 analogue on the PDE grid)
     levels = np.array([14.0, 16.0, 18.0, 20.0, 25.0, 30.0, 40.0, 60.0])
     cons_rows = []
-    for j in (0, 30, 60, 90, C.T_F_DAYS):
+    for j in (0, 30, 60, 90, 120, 135, C.T_F_DAYS):
         m = consistency_residual(k, theta, breaks, sigma, x, psi, j, C.THETA_DAYS, C.LV_PDE_STEPS_PER_DAY,
                                  C.DAYS_PER_YEAR)
         for lv_x in levels:
