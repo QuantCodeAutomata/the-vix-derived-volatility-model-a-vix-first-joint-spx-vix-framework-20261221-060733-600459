@@ -9,6 +9,9 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.integrate import solve_ivp
 
+# VIX is quoted in percentage points, so psi is in squared percentage points; SPX variance = psi / 100^2.
+VOL_UNIT = 100.0
+
 
 @dataclass(frozen=True)
 class SbsParams:
@@ -171,7 +174,7 @@ def simulate_joint(params: SbsParams, x0: float, times: np.ndarray, coeffs: np.n
         v_raw = psi_value(c, x)
         floored += int(np.count_nonzero(v_raw < 0))
         total += n_paths
-        v = np.maximum(v_raw, 0.0)
+        v = np.maximum(v_raw, 0.0) / VOL_UNIT**2
         z1 = rng.standard_normal(n_paths)
         z2 = rng.standard_normal(n_paths)
         dw_s = (rhos_arr * z1 + np.sqrt(1 - rhos_arr**2) * z2) * np.sqrt(dt)

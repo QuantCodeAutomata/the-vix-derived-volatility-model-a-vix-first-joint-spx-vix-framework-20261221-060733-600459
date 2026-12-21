@@ -57,6 +57,7 @@ RHO_CALIBRATED = -0.95  # SPX-VIX correlation calibrated to the SPX skew; Sectio
 MAX_VIX_STRIKE = 60.0  # VIX quotes with strikes up to this value enter the eta calibration; Section 4.2
 CALIB_MID_WEIGHT = 0.3  # weight of the squared distance to the mid IV relative to the bid-ask distance; "small" in Section 4.2, value not specified in the paper (see the sensitivity table of exp_4)
 CALIB_MID_WEIGHT_SENSITIVITY = (0.0, 0.1, 1.0, 3.0)  # alternative mid weights of the exp_4 sensitivity table; not specified in the paper
+THETA_DAYS = 30  # VIX window Theta in calendar days; Section 4.3
 T_F_DAYS = 150  # T_F in calendar days from t0 (T_F = 150/365); Section 4.3
 STEPS_PER_DAY_COUPLING = 4  # time grid of the coupling-function recursion (3.6); Table 6
 ODE_RTOL = 1e-10  # Runge-Kutta tolerance of the moment ODEs (3.4); Table 6
@@ -72,6 +73,7 @@ FP_CONS_STEPS_PER_DAY = 8  # implicit Euler steps of 3 hours; Table 6
 MC_N_PATHS_PAPER = 200_000  # Monte-Carlo paths of the joint SPX-VIX simulation; Table 6
 MC_N_PATHS_RUN = 200_000  # executed Monte-Carlo paths
 MC_STEPS_PER_DAY = 8  # Monte-Carlo steps per day; Table 6
+MC_SEED = 12345  # random seed of the joint Monte-Carlo; not specified in the paper
 N_CONSISTENCY_LEVELS = 66  # VIX levels x_b of Procedure 1; Section 4.3
 
 # ---------------------------------------------------------------- exp_4 / exp_7: calibration outputs compared with the paper
